@@ -10,6 +10,50 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://amna-aziz.github.io/My-Portfolio/">
 <meta property="og:image" content="https://raw.githubusercontent.com/Amna-Aziz/Smart-Agriculture-App/main/docs/screenshots/home.png">
+<link rel="canonical" href="https://amna-aziz.github.io/My-Portfolio/">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Amina Aziz","url":"https://amna-aziz.github.io/My-Portfolio/","image":"https://avatars.githubusercontent.com/u/176772792?v=4","jobTitle":"WordPress Website Manager & Python/ML Developer","alumniOf":{"@type":"CollegeOrUniversity","name":"University of Sahiwal"},"sameAs":["https://github.com/Amna-Aziz","https://www.fiverr.com/ayeshaaziz667","https://www.linkedin.com/in/amna-aziz-25297b376"]}
+</script>
+<link rel="preconnect" href="https://image.thum.io">
+<link rel="preconnect" href="https://raw.githubusercontent.com">
+<noscript><style>.reveal{opacity:1;transform:none}.bar i{width:var(--w,80%)}
+/* ===== v2: GSAP / 3D / polish ===== */
+#progressBar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--brand),var(--brand2),var(--accent));z-index:100}
+#cursorGlow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:0;background:radial-gradient(circle,rgba(37,99,235,.13),transparent 65%);transform:translate(-50%,-50%);left:-500px;top:-500px}
+.orb{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;pointer-events:none}
+.orb1{width:120px;height:120px;right:6%;top:70px;background:radial-gradient(circle at 32% 30%,#93c5fd,#2563eb)}
+.orb2{width:64px;height:64px;right:22%;bottom:40px;background:radial-gradient(circle at 32% 30%,#5eead4,#0d9488)}
+.orb3{width:38px;height:38px;left:4%;bottom:90px;background:radial-gradient(circle at 32% 30%,#fcd34d,#f59e0b)}
+.hero-card{transform-style:preserve-3d;will-change:transform}
+.hero-card .avatar,.hero-card h2,.hero-card .chips{transform:translateZ(34px)}
+.card{transform-style:preserve-3d;will-change:transform;position:relative}
+.card::after{content:"";position:absolute;inset:0;border-radius:22px;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(520px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.20),transparent 45%)}
+.card:hover::after{opacity:1}
+.marquee{overflow:hidden;border-block:1px solid var(--line);background:var(--card);padding:16px 0;white-space:nowrap}
+.marquee-track{display:inline-flex;gap:44px;padding-right:44px;animation:marquee 26s linear infinite;font-family:'Sora',sans-serif;font-weight:700;color:var(--muted)}
+.marquee:hover .marquee-track{animation-play-state:paused}
+@keyframes marquee{to{transform:translateX(-50%)}}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin:-14px 0 30px}
+.filter-btn{border:1px solid var(--line);background:var(--card);color:var(--muted);padding:9px 18px;border-radius:999px;font-weight:700;font-size:.9rem;cursor:pointer;transition:.25s;font-family:inherit}
+.filter-btn:hover{color:var(--brand);border-color:var(--brand)}
+.filter-btn.active{background:linear-gradient(120deg,var(--brand),var(--brand2));color:#fff;border-color:transparent}
+.timeline{position:relative;margin-left:10px;padding-left:34px;border-left:2px solid var(--line)}
+.tl-item{position:relative;padding-bottom:34px}
+.tl-item:last-child{padding-bottom:4px}
+.tl-item::before{content:"";position:absolute;left:-45px;top:4px;width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand2));border:4px solid var(--bg);box-shadow:0 0 0 2px var(--line)}
+.tl-item h3{font-family:'Sora',sans-serif;font-size:1.08rem}
+.tl-item .when{color:var(--brand);font-weight:800;font-size:.82rem;text-transform:uppercase;letter-spacing:.08em}
+.tl-item p{color:var(--muted);max-width:680px}
+#backTop{position:fixed;right:22px;bottom:22px;width:50px;height:50px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-size:1.25rem;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.3s;z-index:90}
+#backTop.show{opacity:1;pointer-events:auto}
+#backTop:hover{transform:translateY(-4px)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+}
+</style></noscript>
 <link rel="icon" href="https://avatars.githubusercontent.com/u/176772792?v=4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
@@ -111,6 +155,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 </style>
 </head>
 <body>
+<div id="progressBar"></div><div id="cursorGlow"></div>
 
 <header>
   <div class="wrap nav">
@@ -118,6 +163,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
     <nav>
       <a href="#projects">Projects</a>
       <a href="#services">Services</a>
+      <a href="#journey">Journey</a>
       <a href="#about">About</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
@@ -131,6 +177,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 
 <main id="top">
   <div class="hero">
+    <div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
     <div class="wrap hero-grid">
       <div>
         <span class="eyebrow"><span class="dot"></span> Available for freelance work</span>
@@ -141,12 +188,12 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
           <a class="btn btn-ghost" href="https://agrismart-ai-amna.streamlit.app/" target="_blank" rel="noopener">🌱 Try AgriSmart AI live</a>
         </div>
         <div class="stats">
-          <div class="stat"><b>7+</b><span>Live projects</span></div>
-          <div class="stat"><b>44</b><span>Disease classes in AgriSmart AI</span></div>
+          <div class="stat"><b data-count="7" data-suffix="+">0+</b><span>Live projects</span></div>
+          <div class="stat"><b data-count="44">0</b><span>Disease classes in AgriSmart AI</span></div>
           <div class="stat"><b>EN / اردو</b><span>Bilingual apps &amp; content</span></div>
         </div>
       </div>
-      <div class="hero-card">
+      <div class="hero-card" data-tilt>
         <img class="avatar" src="https://avatars.githubusercontent.com/u/176772792?v=4" alt="Amina Aziz">
         <h2>Amina Aziz</h2>
         <p>B.Sc. Software Engineering<br>University of Sahiwal</p>
@@ -159,6 +206,11 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
     </div>
   </div>
 
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track" id="marqueeTrack">
+    <span>⚡ WordPress Speed</span><span>🛡️ Maintenance &amp; Backups</span><span>✍️ Blog Formatting</span><span>🔍 On-Page SEO</span><span>🐍 Python</span><span>🤖 Machine Learning</span><span>🌱 AgriSmart AI</span><span>💻 HTML · CSS · JavaScript</span>
+  </div></div>
+
   <section id="projects">
     <div class="wrap">
       <div class="sec-head reveal">
@@ -167,9 +219,15 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
         <p>Every project below has a working live demo and its source code on GitHub. Click <b>Live Demo</b> to try it, or <b>GitHub</b> to see how it was built.</p>
       </div>
 
-      <div class="grid">
+      <div class="filters reveal" role="group" aria-label="Filter projects">
+        <button class="filter-btn active" data-filter="all">All projects</button>
+        <button class="filter-btn" data-filter="ai">🤖 AI App</button>
+        <button class="filter-btn" data-filter="web">🌐 Websites</button>
+        <button class="filter-btn" data-filter="ui">🎨 UI Builds</button>
+      </div>
+      <div class="grid" id="projectGrid">
 
-        <article class="card featured reveal">
+        <article data-cat="ai" class="card featured reveal">
           <div class="shot">
             <img src="https://raw.githubusercontent.com/Amna-Aziz/Smart-Agriculture-App/main/docs/screenshots/home.png" alt="AgriSmart AI screenshot" loading="lazy">
             <span class="badge live">● LIVE APP</span>
@@ -186,7 +244,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
           </div>
         </article>
 
-        <article class="card reveal">
+        <article data-cat="web" class="card reveal">
           <div class="shot">
             <img src="https://image.thum.io/get/width/1200/crop/675/noanimate/https://amna-aziz.github.io/Bno-Qabil-Project/" alt="Bano Qabil Sahiwal website screenshot" loading="lazy" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/Amna-Aziz/Bno-Qabil-Project/main/ceremony.jpg'">
             <span class="badge live">● LIVE</span>
@@ -202,7 +260,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
           </div>
         </article>
 
-        <article class="card reveal">
+        <article data-cat="web" class="card reveal">
           <div class="shot">
             <img src="https://image.thum.io/get/width/1200/crop/675/noanimate/https://amna-aziz.github.io/Food-Restraunt-Website/" alt="Food Restaurant website screenshot" loading="lazy" onerror="this.onerror=null;this.src='food-logo.png'">
             <span class="badge live">● LIVE</span>
@@ -218,7 +276,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
           </div>
         </article>
 
-        <article class="card reveal">
+        <article data-cat="web" class="card reveal">
           <div class="shot">
             <img src="https://image.thum.io/get/width/1200/crop/675/noanimate/https://amna-aziz.github.io/My-Portfolio/travel.html" alt="SkyDream Travels website screenshot" loading="lazy" onerror="this.onerror=null;this.src='travel.png'">
             <span class="badge live">● LIVE</span>
@@ -234,7 +292,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
           </div>
         </article>
 
-        <article class="card reveal">
+        <article data-cat="web" class="card reveal">
           <div class="shot">
             <img src="https://image.thum.io/get/width/1200/crop/675/noanimate/https://amna-aziz.github.io/My-Portfolio/food.html" alt="Delicious Fast Food website screenshot" loading="lazy" onerror="this.onerror=null;this.src='g.png'">
             <span class="badge live">● LIVE</span>
@@ -250,7 +308,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
           </div>
         </article>
 
-        <article class="card reveal">
+        <article data-cat="ui" class="card reveal">
           <div class="shot">
             <img src="https://image.thum.io/get/width/1200/crop/675/noanimate/https://amna-aziz.github.io/My-Portfolio/login.html" alt="Animated login page screenshot" loading="lazy" onerror="this.onerror=null;this.src='login.png'">
             <span class="badge live">● LIVE</span>
@@ -266,7 +324,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
           </div>
         </article>
 
-        <article class="card reveal">
+        <article data-cat="web" class="card reveal">
           <div class="shot">
             <img src="https://image.thum.io/get/width/1200/crop/675/noanimate/https://amna-aziz.github.io/Food-Website/" alt="Food Website screenshot" loading="lazy" onerror="this.onerror=null;this.src='ii.png'">
             <span class="badge live">● LIVE</span>
@@ -282,7 +340,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
           </div>
         </article>
 
-        <article class="card reveal">
+        <article data-cat="web ui" class="card reveal">
           <div class="shot">
             <img src="https://image.thum.io/get/width/1200/crop/675/noanimate/https://amna-aziz.github.io/My-Portfolio/" alt="This portfolio website screenshot" loading="lazy" onerror="this.onerror=null;this.src='https://avatars.githubusercontent.com/u/176772792?v=4'">
             <span class="badge live">● YOU ARE HERE</span>
@@ -314,6 +372,23 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
         <div class="service reveal"><div class="ic">🛡️</div><h3>Maintenance &amp; Backups</h3><p>Monthly updates, backups and security checks so your site stays safe, current and online — without you thinking about it.</p></div>
         <div class="service reveal"><div class="ic">✍️</div><h3>Blog Upload &amp; Formatting</h3><p>Posts published beautifully: formatting, headings, internal links, image optimization and basic on-page SEO on every article.</p></div>
         <div class="service reveal"><div class="ic">🤖</div><h3>Python / ML Web Apps</h3><p>Practical AI tools with Python, Streamlit and TensorFlow — like AgriSmart AI's leaf-disease diagnosis for farmers.</p></div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="journey" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">My journey</div>
+        <h2>How I got here</h2>
+      </div>
+      <div class="timeline">
+        <div class="tl-item reveal"><div class="when">Education</div><h3>🎓 B.Sc. Software Engineering — University of Sahiwal</h3><p>Graduated in Software Engineering, building web projects throughout — from my first food websites to full multi-page builds.</p></div>
+        <div class="tl-item reveal"><div class="when">Training</div><h3>💻 Bano Qabil IT Scholarship Program</h3><p>Built the complete Bano Qabil Sahiwal website during the program — admissions, merit lists, attendance and course pages, all live today.</p></div>
+        <div class="tl-item reveal"><div class="when">Now</div><h3>🌐 WordPress Website Manager</h3><p>Managing a live business website end to end: publishing and formatting blogs, on-page SEO, and speed optimization with GTmetrix &amp; PageSpeed.</p></div>
+        <div class="tl-item reveal"><div class="when">Freelance</div><h3>🛒 WordPress Services on Fiverr</h3><p>Speed optimization, monthly maintenance &amp; backups, blog upload/formatting and virtual assistance for clients' websites.</p></div>
+        <div class="tl-item reveal"><div class="when">Flagship build</div><h3>🌱 AgriSmart AI</h3><p>A bilingual English/Urdu plant-disease diagnosis app for farmers — leaf photo in, diagnosis and treatment plan out, with soil, weather and mandi-price tools.</p></div>
       </div>
     </div>
   </section>
@@ -363,6 +438,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
   </section>
 </main>
 
+<button id="backTop" aria-label="Back to top">↑</button>
 <footer>
   <div class="wrap footer-in">
     <span>© <span id="year"></span> Amina Aziz. Built with passion and pure HTML/CSS/JS.</span>
@@ -370,6 +446,8 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
   </div>
 </footer>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
 var btn = document.getElementById('themeBtn');
@@ -379,16 +457,127 @@ btn.addEventListener('click', function () {
   btn.textContent = dark ? '☀️' : '🌙';
   localStorage.setItem('theme', dark ? 'dark' : 'light');
 });
-var io = new IntersectionObserver(function (entries) {
-  entries.forEach(function (e) {
-    if (e.isIntersecting) {
-      e.target.classList.add('in');
-      e.target.querySelectorAll('.bar i').forEach(function (b) { b.style.width = b.dataset.w + '%'; });
-      io.unobserve(e.target);
-    }
+
+/* duplicate marquee content for a seamless loop */
+var track = document.getElementById('marqueeTrack');
+if (track) track.innerHTML += track.innerHTML;
+
+var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var hasGsap = typeof gsap !== 'undefined';
+
+/* animated counters */
+function runCounters() {
+  document.querySelectorAll('[data-count]').forEach(function (el) {
+    var target = +el.dataset.count, suffix = el.dataset.suffix || '';
+    if (!hasGsap || reduced) { el.textContent = target + suffix; return; }
+    var obj = { v: 0 };
+    gsap.to(obj, { v: target, duration: 1.6, ease: 'power2.out', onUpdate: function () { el.textContent = Math.round(obj.v) + suffix; } });
   });
-}, { threshold: 0.12 });
-document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+}
+
+if (hasGsap && !reduced) {
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* hero entrance */
+  gsap.from('.hero .eyebrow, .hero h1, .hero .lead, .hero-cta, .stats', { y: 44, opacity: 0, duration: 1, stagger: 0.13, ease: 'power3.out' });
+  gsap.from('.hero-card', { y: 60, opacity: 0, rotateY: -14, duration: 1.2, delay: 0.25, ease: 'power3.out' });
+
+  /* floating 3D orbs */
+  gsap.to('.orb1', { y: -34, x: -18, duration: 3.4, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+  gsap.to('.orb2', { y: 26, x: 14, duration: 2.8, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+  gsap.to('.orb3', { y: -20, duration: 2.4, yoyo: true, repeat: -1, ease: 'sine.inOut' });
+
+  /* scroll reveals with a soft 3D tilt-in */
+  document.querySelectorAll('.reveal').forEach(function (el) {
+    gsap.fromTo(el, { y: 46, opacity: 0, rotateX: 7, transformPerspective: 900 },
+      { y: 0, opacity: 1, rotateX: 0, duration: 0.95, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 88%' },
+        onComplete: function () { el.classList.add('in'); gsap.set(el, { clearProps: 'transform' }); } });
+  });
+
+  /* skill bars */
+  document.querySelectorAll('.bar i').forEach(function (bar) {
+    gsap.to(bar, { width: bar.dataset.w + '%', duration: 1.4, ease: 'power3.out',
+      scrollTrigger: { trigger: bar, start: 'top 92%' } });
+  });
+
+  /* counters when stats appear */
+  ScrollTrigger.create({ trigger: '.stats', start: 'top 92%', once: true, onEnter: runCounters });
+
+  /* gentle parallax on project screenshots */
+  document.querySelectorAll('.shot img').forEach(function (img) {
+    gsap.fromTo(img, { y: -12 }, { y: 12, ease: 'none',
+      scrollTrigger: { trigger: img, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+} else {
+  /* fallback: IntersectionObserver reveals */
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        e.target.querySelectorAll('.bar i').forEach(function (b) { b.style.width = b.dataset.w + '%'; });
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+  runCounters();
+}
+
+/* 3D tilt + shine on cards */
+if (!reduced && window.matchMedia('(hover: hover)').matches) {
+  document.querySelectorAll('.card, [data-tilt]').forEach(function (card) {
+    card.addEventListener('pointermove', function (e) {
+      var r = card.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      card.style.setProperty('--mx', (px * 100) + '%');
+      card.style.setProperty('--my', (py * 100) + '%');
+      var rx = (0.5 - py) * 9, ry = (px - 0.5) * 11;
+      if (hasGsap) gsap.to(card, { rotateX: rx, rotateY: ry, y: -6, transformPerspective: 950, duration: 0.45, ease: 'power2.out' });
+      else card.style.transform = 'perspective(950px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg) translateY(-6px)';
+    });
+    card.addEventListener('pointerleave', function () {
+      if (hasGsap) gsap.to(card, { rotateX: 0, rotateY: 0, y: 0, duration: 0.7, ease: 'elastic.out(1, 0.55)' });
+      else card.style.transform = '';
+    });
+  });
+
+  /* cursor glow follows the mouse */
+  var glow = document.getElementById('cursorGlow');
+  window.addEventListener('pointermove', function (e) {
+    if (hasGsap) gsap.to(glow, { left: e.clientX, top: e.clientY, duration: 0.6, ease: 'power3.out' });
+  });
+}
+
+/* project filters */
+document.querySelectorAll('.filter-btn').forEach(function (fb) {
+  fb.addEventListener('click', function () {
+    document.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.remove('active'); });
+    fb.classList.add('active');
+    var f = fb.dataset.filter;
+    document.querySelectorAll('#projectGrid .card').forEach(function (card) {
+      var show = f === 'all' || (card.dataset.cat || '').split(' ').indexOf(f) !== -1;
+      if (show) {
+        card.style.display = '';
+        if (hasGsap && !reduced) gsap.fromTo(card, { opacity: 0, scale: 0.92, y: 24 }, { opacity: 1, scale: 1, y: 0, duration: 0.55, ease: 'power3.out' });
+      } else {
+        card.style.display = 'none';
+      }
+    });
+    if (hasGsap && typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+  });
+});
+
+/* scroll progress + back to top */
+var progress = document.getElementById('progressBar');
+var backTop = document.getElementById('backTop');
+window.addEventListener('scroll', function () {
+  var h = document.documentElement;
+  var pct = h.scrollTop / (h.scrollHeight - h.clientHeight) * 100;
+  progress.style.width = pct + '%';
+  backTop.classList.toggle('show', h.scrollTop > 600);
+}, { passive: true });
+backTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); });
 </script>
 </body>
 </html>

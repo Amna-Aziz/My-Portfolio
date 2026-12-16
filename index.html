@@ -1,716 +1,394 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Amna's Portfolio </title>
-    <!-- Load Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Use Inter font family -->
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
-        body {
-            font-family: 'Inter', sans-serif;
-            transition: background-color 0.3s, color 0.3s;
-        }
-
-        /* --- Custom Styles for Dark Mode and Animations --- */
-
-        /* Base colors for light mode */
-        :root {
-            --color-primary: #3b82f6; /* blue-500 */
-            --color-secondary: #10b981; /* emerald-500 */
-            --color-text-base: #1f2937; /* gray-800 */
-            --color-bg-base: #f9fafb; /* gray-50 */
-            --color-bg-card: #ffffff; /* white */
-            --color-text-muted: #6b7280; /* gray-500 */
-        }
-
-        /* Dark mode colors */
-        .dark {
-            --color-text-base: #e5e7eb; /* gray-200 */
-            --color-bg-base: #111827; /* gray-900 */
-            --color-bg-card: #1f2937; /* gray-800 */
-            --color-text-muted: #9ca3af; /* gray-400 */
-        }
-
-        /* Smooth scroll for navigation */
-        html {
-            scroll-behavior: smooth;
-        }
-
-        /* === UPDATED: Interactive Button Base Styling for rounder shape (rounded-3xl) and stronger hover === */
-        .interactive-btn {
-            /* rounded-3xl for soft edges, shadow-xl for depth, focus ring */
-            @apply px-7 py-3 rounded-3xl font-semibold transition duration-300 ease-in-out shadow-xl focus:outline-none focus:ring-4 focus:ring-opacity-50;
-        }
-        .interactive-btn:hover {
-            /* Stronger lift on hover */
-            transform: translateY(-4px) scale(1.01); /* Slightly more lift and scale for prominence */
-            @apply shadow-2xl;
-        }
-
-        /* Specific Button Hover Colors and Shadows */
-        .interactive-btn.bg-blue-600:hover {
-            @apply bg-blue-700 focus:ring-blue-500 shadow-blue-500/60; /* Increased shadow opacity */
-        }
-        .interactive-btn.bg-white:hover {
-            @apply bg-gray-100 dark:bg-gray-600 focus:ring-gray-400;
-        }
-        .interactive-btn.bg-orange-600:hover {
-            @apply bg-orange-700 focus:ring-orange-500 shadow-orange-500/60;
-        }
-        .interactive-btn.bg-teal-600:hover {
-            @apply bg-teal-700 focus:ring-teal-500 shadow-teal-500/60;
-        }
-        .interactive-btn.bg-gray-200:hover { /* Modal Secondary Button */
-            @apply bg-gray-300 dark:bg-gray-600;
-        }
-        /* ======================================================================= */
-        
-        /* Project Card Hover Transform */
-        .project-card {
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-        .project-card:hover {
-            transform: translateY(-5px) scale(1.01) rotate(0.5deg); 
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15), 0 10px 10px -5px rgba(0, 0, 0, 0.08); /* Slightly stronger shadow */
-        }
-        
-        /* Image Zoom Effect */
-        .project-card img {
-            transition: transform 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
-        }
-        .project-card:hover img {
-            transform: scale(1.1); 
-        }
-        /* ============================ */
-
-        /* --- Skills Section: Multi-Color Animated Progress Bars --- */
-
-        /* Keyframes for the "load" animation */
-        @keyframes fillProgress {
-            from { width: 0%; opacity: 0; }
-            to { opacity: 1; }
-        }
-        
-        /* Container for the skill bar */
-        .skill-bar-container {
-            height: 12px;
-            @apply w-full rounded-full overflow-hidden bg-gray-200 dark:bg-gray-700 relative;
-        }
-
-        /* The actual progress bar */
-        .skill-bar {
-            height: 100%;
-            width: var(--skill-level); /* Set dynamically via JS/CSS variable */
-            background: linear-gradient(90deg, var(--bar-color-1) 0%, var(--bar-color-2) 100%);
-            animation: fillProgress 1.5s ease-out forwards;
-            @apply rounded-full;
-            /* Delay based on index, set in JS */
-            animation-delay: var(--animation-delay, 0s);
-        }
-
-        /* Custom Dark Mode Toggle Styling (Ensuring good contrast) */
-        #dark-mode-toggle {
-            cursor: pointer;
-            @apply p-2 rounded-full transition duration-300;
-        }
-        #dark-mode-toggle:hover {
-            @apply bg-gray-200 dark:bg-gray-700;
-        }
-
-        /* Mobile Menu */
-        #mobile-menu {
-            transition: transform 0.3s ease-out;
-            transform: translateX(100%); /* Start off-screen */
-        }
-        #mobile-menu.open {
-            transform: translateX(0);
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amina Aziz — WordPress Manager, Web & Python/ML Developer</title>
+<meta name="description" content="Portfolio of Amina Aziz: WordPress speed optimization, maintenance and blog formatting, plus Python/ML web apps including AgriSmart AI, a bilingual plant-disease diagnosis app for farmers.">
+<meta property="og:title" content="Amina Aziz — Portfolio">
+<meta property="og:description" content="WordPress speed, maintenance & blog formatting · Python / ML web apps · AgriSmart AI live demo inside.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://amna-aziz.github.io/My-Portfolio/">
+<meta property="og:image" content="https://raw.githubusercontent.com/Amna-Aziz/Smart-Agriculture-App/main/docs/screenshots/home.png">
+<link rel="icon" href="https://avatars.githubusercontent.com/u/176772792?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f8fc; --card:#ffffff; --text:#0f172a; --muted:#5b6b82; --line:#e3e9f4;
+  --brand:#2563eb; --brand2:#0d9488; --accent:#f59e0b; --shadow:0 18px 45px rgba(15,23,42,.10);
+}
+body.dark{
+  --bg:#0b1120; --card:#111a2e; --text:#e8eef9; --muted:#9fb0c9; --line:#22314f;
+  --shadow:0 18px 45px rgba(0,0,0,.45);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;transition:background .3s,color .3s}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+.wrap{width:min(1160px,92%);margin:0 auto}
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:color-mix(in srgb,var(--bg) 82%,transparent);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px}
+.logo{font-family:'Sora',sans-serif;font-weight:800;font-size:1.25rem}
+.logo span{color:var(--brand)}
+.nav nav{display:flex;gap:26px;font-weight:600;font-size:.95rem}
+.nav nav a{color:var(--muted)}
+.nav nav a:hover{color:var(--brand)}
+.nav-right{display:flex;gap:10px;align-items:center}
+.icon-btn{border:1px solid var(--line);background:var(--card);color:var(--text);width:42px;height:42px;border-radius:12px;cursor:pointer;font-size:1.05rem}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;border-radius:999px;font-weight:700;font-size:.95rem;transition:.25s;border:1px solid transparent}
+.btn-primary{background:linear-gradient(120deg,var(--brand),var(--brand2));color:#fff;box-shadow:0 10px 24px rgba(37,99,235,.35)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{background:var(--card);border-color:var(--line);color:var(--text)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand);transform:translateY(-2px)}
+.btn-sm{padding:9px 16px;font-size:.88rem}
+.hero{padding:76px 0 60px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-40% -20% auto;height:560px;background:radial-gradient(closest-side,rgba(37,99,235,.22),transparent),radial-gradient(closest-side at 80% 20%,rgba(13,148,136,.20),transparent);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.25fr .75fr;gap:48px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);padding:7px 14px;border-radius:999px;font-size:.85rem;font-weight:600;color:var(--muted)}
+.dot{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
+h1{font-family:'Sora',sans-serif;font-size:clamp(2.4rem,5.4vw,4rem);line-height:1.08;margin:20px 0 16px;letter-spacing:-.02em}
+h1 .grad{background:linear-gradient(120deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:1.12rem;color:var(--muted);max-width:620px}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.stats{display:flex;gap:36px;margin-top:42px;flex-wrap:wrap}
+.stat b{font-family:'Sora',sans-serif;font-size:1.7rem;display:block}
+.stat span{color:var(--muted);font-size:.88rem;font-weight:600}
+.hero-card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px;box-shadow:var(--shadow);text-align:center;transform:rotate(1.2deg)}
+.hero-card img.avatar{width:132px;height:132px;border-radius:50%;margin:0 auto 16px;border:5px solid color-mix(in srgb,var(--brand) 25%,transparent);object-fit:cover}
+.hero-card h2{font-family:'Sora',sans-serif;font-size:1.35rem}
+.hero-card p{color:var(--muted);font-size:.94rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.chip{font-size:.78rem;font-weight:700;padding:6px 11px;border-radius:999px;background:color-mix(in srgb,var(--brand) 10%,var(--card));color:var(--brand);border:1px solid color-mix(in srgb,var(--brand) 22%,transparent)}
+section{padding:72px 0}
+.sec-head{max-width:720px;margin-bottom:40px}
+.sec-head .kicker{color:var(--brand);font-weight:800;text-transform:uppercase;letter-spacing:.14em;font-size:.8rem}
+.sec-head h2{font-family:'Sora',sans-serif;font-size:clamp(1.9rem,3.6vw,2.7rem);line-height:1.15;margin:10px 0}
+.sec-head p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:26px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;box-shadow:0 6px 20px rgba(15,23,42,.05);transition:.3s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+.card.featured{grid-column:span 2}
+.shot{position:relative;aspect-ratio:16/9;overflow:hidden;background:linear-gradient(135deg,#dbeafe,#ccfbf1)}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .6s}
+.card:hover .shot img{transform:scale(1.05)}
+.badge{position:absolute;top:14px;left:14px;background:rgba(15,23,42,.82);color:#fff;font-size:.75rem;font-weight:800;padding:6px 12px;border-radius:999px;letter-spacing:.04em}
+.badge.live{background:#15803d}
+.card-body{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.card-body h3{font-family:'Sora',sans-serif;font-size:1.22rem;line-height:1.3}
+.card-body p{color:var(--muted);font-size:.95rem;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{font-size:.74rem;font-weight:700;padding:5px 10px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.card-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.service{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;transition:.3s}
+.service:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.service .ic{font-size:1.9rem;margin-bottom:12px}
+.service h3{font-family:'Sora',sans-serif;margin-bottom:8px;font-size:1.08rem}
+.service p{color:var(--muted);font-size:.93rem}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+.about-grid p{color:var(--muted);margin-bottom:16px}
+.skill{margin-bottom:18px}
+.skill-head{display:flex;justify-content:space-between;font-weight:700;font-size:.92rem;margin-bottom:7px}
+.bar{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--brand),var(--brand2));width:0;transition:width 1.2s ease}
+.contact-card{background:linear-gradient(130deg,#1d4ed8,#0f766e);color:#fff;border-radius:28px;padding:52px;text-align:center;box-shadow:var(--shadow)}
+.contact-card h2{font-family:'Sora',sans-serif;font-size:clamp(1.8rem,3.6vw,2.6rem);margin-bottom:12px}
+.contact-card p{opacity:.92;max-width:620px;margin:0 auto 28px}
+.contact-card .btn-ghost{background:#fff;color:#1d4ed8;border-color:#fff}
+.contact-card .btn-outline{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:.9rem}
+.footer-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:900px){
+  .hero-grid,.about-grid{grid-template-columns:1fr}
+  .card.featured{grid-column:span 1}
+  .nav nav{display:none}
+  .contact-card{padding:38px 24px}
+}
+</style>
 </head>
+<body>
 
-<body class="bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-200">
-
-    <!-- Header / Navigation (Fixed and responsive to dark mode) -->
-    <header class="sticky top-0 z-50 bg-white/90 dark:bg-gray-900/90 backdrop-blur-sm shadow-md">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
-            <!-- Logo -->
-            <a href="#hero" class="text-2xl font-bold text-blue-600 dark:text-blue-400 rounded-lg transition duration-300 hover:scale-[1.02]">
-                &lt;Portfolio.&gt;
-            </a>
-
-            <!-- Desktop Nav Links -->
-            <nav class="hidden lg:flex space-x-8">
-                <!-- UPDATED: Changed dark mode link text color for better contrast (dark:text-gray-200) -->
-                <a href="#about" class="text-gray-600 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 transition duration-200 font-medium">About</a>
-                <a href="#projects" class="text-gray-600 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 transition duration-200 font-medium">Projects</a>
-                <a href="#skills" class="text-gray-600 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 transition duration-200 font-medium">Skills</a>
-                <a href="#contact" class="text-gray-600 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 transition duration-200 font-medium">Contact</a>
-            </nav>
-
-            <!-- Right side: Dark Mode Toggle + Mobile Menu Button -->
-            <div class="flex items-center space-x-4">
-                <!-- Dark Mode Toggle Button (now explicitly styled for visibility) -->
-                <button id="dark-mode-toggle" aria-label="Toggle Dark Mode" class="border border-transparent dark:border-gray-700">
-                    <!-- Icon placeholder (using SVG for portability) -->
-                    <svg id="sun-icon" class="w-6 h-6 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
-                    <svg id="moon-icon" class="w-6 h-6 text-indigo-400 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
-                </button>
-
-                <!-- Mobile Menu Button (Hamburger) -->
-                <button id="menu-button" class="lg:hidden p-2 rounded-lg text-gray-800 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700 transition duration-200" aria-label="Open Mobile Menu">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
-                </button>
-            </div>
-        </div>
-
-        <!-- Mobile Menu (Off-Canvas) -->
-        <div id="mobile-menu" class="fixed top-0 right-0 h-full w-64 bg-white dark:bg-gray-800 shadow-xl lg:hidden z-50">
-            <div class="p-6">
-                <div class="flex justify-end">
-                    <button id="close-menu-button" class="p-2 text-gray-800 dark:text-gray-200 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-                    </button>
-                </div>
-                <nav class="flex flex-col space-y-4 mt-8">
-                    <a href="#about" class="text-lg font-medium text-gray-800 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 transition duration-200" onclick="document.getElementById('close-menu-button').click()">About</a>
-                    <a href="#projects" class="text-lg font-medium text-gray-800 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 transition duration-200" onclick="document.getElementById('close-menu-button').click()">Projects</a>
-                    <a href="#skills" class="text-lg font-medium text-gray-800 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 transition duration-200" onclick="document.getElementById('close-menu-button').click()">Skills</a>
-                    <a href="#contact" class="text-lg font-medium text-gray-800 dark:text-gray-200 hover:text-blue-600 dark:hover:text-blue-400 transition duration-200" onclick="document.getElementById('close-menu-button').click()">Contact</a>
-                </nav>
-            </div>
-        </div>
-    </header>
-
-    <main class="space-y-24 md:space-y-32">
-
-        <!-- Hero Section -->
-        <section id="hero" class="pt-20 pb-16 md:pt-32 md:pb-24 bg-cover bg-center">
-            <div class="container mx-auto px-4 sm:px-6 lg:px-8 flex flex-col lg:flex-row items-center justify-between gap-10">
-                <!-- Text Content -->
-                <div class="lg:w-1/2 text-center lg:text-left">
-                    <p class="text-xl font-medium text-gray-500 dark:text-gray-400 mb-2 transform translate-x-0 opacity-100 transition duration-500 ease-out lg:hover:translate-x-1">
-                        Hello, I'm Amna.
-                    </p>
-                    <h1 class="text-5xl md:text-7xl font-extrabold leading-tight text-gray-900 dark:text-white mb-4">
-                    Frontend <span class="text-blue-600 dark:text-blue-400">Developer</span> & <span class="text-teal-600 dark:text-teal-400"></span>.
-                    </h1>
-                    <p class="text-lg md:text-xl text-gray-600 dark:text-gray-300 mb-8 max-w-lg mx-auto lg:mx-0">
-                        I build fast, responsive, and beautiful web applications from concept to deployment. Let's create something great.
-                    </p>
-                    
-            <div class="flex flex-col sm:flex-row items-start gap-4">
-
-        <!-- Primary Button -->
-        <a href="#projects"
-            class="interactive-btn rounded-full px-8 py-3 bg-blue-600 text-white hover:bg-blue-700 
-            focus:outline-none focus:ring-4 focus:ring-blue-500/50 shadow-xl shadow-blue-500/30">
-            View My Work
-        </a>
-
-        <!-- Secondary Button -->
-        <a href="#contact"
-            class="interactive-btn rounded-full px-8 py-3 bg-white dark:bg-gray-700 text-gray-800 
-            dark:text-gray-200 border border-gray-300 dark:border-gray-600 hover:bg-gray-100 
-            dark:hover:bg-gray-600 focus:outline-none focus:ring-4 focus:ring-gray-400/50">
-            Get In Touch
-        </a>
-
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">Amina<span>.</span>Aziz</a>
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle dark mode">🌙</button>
+      <a class="btn btn-primary btn-sm" href="https://www.fiverr.com/ayeshaaziz667" target="_blank" rel="noopener">Hire me on Fiverr</a>
     </div>
+  </div>
+</header>
 
-        
-                </div>
-
-                <!-- Image/Illustration Placeholder -->
-              <div class="lg:w-1/2 mt-10 lg:mt-0 flex justify-center">
-    <div class="w-64 h-64 md:w-80 md:h-80 bg-gray-200 dark:bg-gray-700 rounded-full flex items-center justify-center shadow-2xl transition duration-500 ease-in-out hover:rotate-3 hover:shadow-blue-500/50">
-        
-        <span class="w-full h-full block overflow-hidden rounded-full">
-            <img 
-                src="g.png" 
-                alt="Descriptive text for the image" 
-                class="w-full h-full object-cover"
-            />
-        </span>
-        
-    </div>
-</div>
-            </div>
-        </section>
-
-        <!-- About Section -->
-        <section id="about" class="py-16 md:py-24 bg-gray-100 dark:bg-gray-800">
-            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 class="text-4xl font-bold text-center mb-12">
-                    About <span class="text-blue-600 dark:text-blue-400">Me</span>
-                </h2>
-
-                <div class="max-w-4xl mx-auto bg-white dark:bg-gray-700 p-8 md:p-12 rounded-2xl shadow-xl transition duration-500 hover:shadow-2xl">
-                    <p class="text-lg text-gray-700 dark:text-gray-300 mb-6 leading-relaxed">
-I am a Computer Science student (5th Semester) actively growing my skills in frontend development. Having completed a 3-month web development course, I focus on web fundamentals—building clean and responsive web pages using HTML5, CSS3, and basic JavaScript.
-                    </p>
-                    <p class="text-lg text-gray-700 dark:text-gray-300 leading-relaxed">
-                        As a dedicated beginner, I love turning simple layouts into functional web pages through mini-projects. I am constantly practicing, sharpening my logic, and eager to learn through real-world experience.
-                    </p>
-
-                    <!-- Key Facts (using Flex/Grid for responsiveness) -->
-                    <div class="mt-10 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
-
-                        <div class="p-4 bg-teal-50 dark:bg-teal-900/40 rounded-xl">
-                            <p class="text-2xl font-bold text-teal-600 dark:text-teal-300">5+</p>
-                            <p class="text-sm text-gray-600 dark:text-gray-400">Projects</p>
-                        </div>
-                        <div class="p-4 bg-purple-50 dark:bg-purple-900/40 rounded-xl">
-                            <p class="text-2xl font-bold text-purple-600 dark:text-purple-300">100%</p>
-                            <p class="text-sm text-gray-600 dark:text-gray-400">Remote</p>
-                        </div>
-                        <div class="p-4 bg-orange-50 dark:bg-orange-900/40 rounded-xl">
-                            <p class="text-2xl font-bold text-orange-600 dark:text-orange-300">Frontend</p>
-                            <p class="text-sm text-gray-600 dark:text-gray-400">Specialist</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Projects Section -->
-        <section id="projects" class="py-16 md:py-24">
-            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 class="text-4xl font-bold text-center mb-12">
-                    Featured <span class="text-teal-600 dark:text-teal-400">Projects</span>
-                </h2>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-
-                    <!-- Project 1: E-commerce Platform -->
-                    <div class="project-card bg-white dark:bg-gray-700 rounded-xl overflow-hidden shadow-lg" data-project-id="1">
-                        <!-- Wrapper for image clipping (overflow-hidden) -->
-                        <div class="overflow-hidden">
-                            <img src="login.png" alt="login" class="w-full h-48 object-cover">
-                        </div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-semibold mb-2">Login Page</h3>
-                            <p class="text-gray-600 dark:text-gray-400 mb-4">A full-stack solution with secure payment processing and admin dashboard.</p>
-                            <button onclick="openProjectModal(1)" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-200 font-medium transition duration-200">
-                                View Details &rarr;
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Project 2: Data Dashboard -->
-                    <div class="project-card bg-white dark:bg-gray-700 rounded-xl overflow-hidden shadow-lg" data-project-id="2">
-                        <!-- Wrapper for image clipping (overflow-hidden) -->
-                        <div class="overflow-hidden">
-                            <img src="ii.png" alt="Data Analytics Dashboard Project" class="w-full h-48 object-cover">
-                        </div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-semibold mb-2">Food Website</h3>
-                            <p class="text-gray-600 dark:text-gray-400 mb-4">Interactive and user friendly.</p>
-                            <button onclick="openProjectModal(2)" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-200 font-medium transition duration-200">
-                                View Details &rarr;
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Project 3: Portfolio Redesign -->
-                    <div class="project-card bg-white dark:bg-gray-700 rounded-xl overflow-hidden shadow-lg" data-project-id="3">
-                        <!-- Wrapper for image clipping (overflow-hidden) -->
-                        <div class="overflow-hidden">
-                            <img src="travel.png" alt="UX/UI Portfolio Redesign Project" class="w-full h-48 object-cover">
-                        </div>
-                        <div class="p-6">
-                            <h3 class="text-xl font-semibold mb-2">Travel Agency Website</h3>
-                            <p class="text-gray-600 dark:text-gray-400 mb-4">Focus on modern UX/UI, accessibility, and unique custom animations.</p>
-                            <button onclick="openProjectModal(3)" class="text-blue-600 dark:text-blue-400 hover:text-blue-800 dark:hover:text-blue-200 font-medium transition duration-200">
-                                View Details &rarr;
-                            </button>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- Skills Section -->
-        <section id="skills" class="py-16 md:py-24 bg-gray-100 dark:bg-gray-800">
-            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 class="text-4xl font-bold text-center mb-12">
-                    My Core <span class="text-purple-600 dark:text-purple-400">Skills</span>
-                </h2>
-
-                <div id="skill-list" class="max-w-3xl mx-auto space-y-6">
-                    <!-- Skills will be generated/styled by JS/CSS variables -->
-                </div>
-
-                <div class="mt-12 text-center">
-                    <p class="text-gray-600 dark:text-gray-400">Other skills include:</p>
-                    <div class="mt-4 flex flex-wrap justify-center gap-2">
-                        <span class="px-3 py-1 bg-gray-200 dark:bg-gray-700 text-sm font-medium rounded-full text-gray-700 dark:text-gray-300 transition duration-300 hover:scale-105 hover:bg-gray-300 dark:hover:bg-gray-600">GitHub</span>
-                        <span class="px-3 py-1 bg-gray-200 dark:bg-gray-700 text-sm font-medium rounded-full text-gray-700 dark:text-gray-300 transition duration-300 hover:scale-105 hover:bg-gray-300 dark:hover:bg-gray-600">Wordpress</span>
-                     
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Contact Section -->
-        <section id="contact" class="py-16 md:py-24">
-            <div class="container mx-auto px-4 sm:px-6 lg:px-8">
-                <h2 class="text-4xl font-bold text-center mb-12">
-                    Let's <span class="text-orange-600 dark:text-orange-400">Connect</span>
-                </h2>
-
-                <div class="max-w-xl mx-auto bg-white dark:bg-gray-700 p-8 rounded-2xl shadow-2xl transition duration-500 hover:shadow-orange-500/50">
-                    <form id="contact-form" class="space-y-6">
-                        <div>
-                            <label for="name" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Name</label>
-                            <input type="text" id="name" name="name" required placeholder="Your Name"
-                                class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-orange-500 focus:border-orange-500 dark:bg-gray-800 dark:text-gray-100 transition duration-200">
-                            <p id="name-error" class="text-red-500 text-xs mt-1 hidden">Name is required.</p>
-                        </div>
-                        <div>
-                            <label for="email" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Email</label>
-                            <input type="email" id="email" name="email" required placeholder="you@example.com"
-                                class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-orange-500 focus:border-orange-500 dark:bg-gray-800 dark:text-gray-100 transition duration-200">
-                            <p id="email-error" class="text-red-500 text-xs mt-1 hidden">Please enter a valid email.</p>
-                        </div>
-                        <div>
-                            <label for="message" class="block text-sm font-medium text-gray-700 dark:text-gray-200 mb-1">Message</label>
-                            <textarea id="message" name="message" rows="4" required placeholder="What can I help you with?"
-                                class="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-xl focus:ring-orange-500 focus:border-orange-500 dark:bg-gray-800 dark:text-gray-100 transition duration-200"></textarea>
-                            <p id="message-error" class="text-red-500 text-xs mt-1 hidden">Message cannot be empty.</p>
-                        </div>
-                        <!-- Contact Submit Button (Orange) -->
-                        <button type="submit" class="interactive-btn w-full bg-orange-600 text-white hover:bg-orange-700 focus:ring-orange-500 shadow-orange-500/50">
-                            Send Message
-                        </button>
-                    </form>
-                    <p id="form-success" class="text-green-600 dark:text-green-400 text-center mt-4 hidden font-medium">Message sent successfully (simulated)!</p>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Footer -->
-    <footer class="bg-gray-800 dark:bg-gray-950 py-10">
-        <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <!-- Social Links (using simple text/icons for demo) -->
-            <div class="flex justify-center space-x-6 mb-6">
-                <a href="https://www.linkedin.com/in/amna-aziz-25297b376?utm_source=share_via&utm_content=profile&utm_medium=member_android" class="text-gray-400 hover:text-blue-400 transition duration-200 hover:scale-125" aria-label="LinkedIn">
-                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.565-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                </a>
-                <a href="#" class="text-gray-400 hover:text-gray-200 transition duration-200 hover:scale-125" aria-label="GitHub">
-                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.082-.742.083-.727.083-.727 1.205.084 1.839 1.237 1.839 1.237 1.07 1.838 2.809 1.305 3.492.997.108-.776.417-1.305.761-1.605-2.671-.303-5.483-1.335-5.483-5.922 0-1.31.469-2.381 1.236-3.22-.124-.303-.537-1.517.117-3.179 0 0 1.008-.322 3.301 1.23-.957.266-1.983.399-3.001.399-1.018 0-2.045-.133-3.002-.399 2.293-1.552 3.301-1.23 3.301-1.23.654 1.662.241 2.876.117 3.179.768.839 1.236 1.91 1.236 3.22 0 4.596-2.816 5.617-5.498 5.917.43.371.815.932.815 1.879v2.793c0 .319.192.694.801.576c4.765-1.589 8.197-6.091 8.197-11.385.001-6.627-5.373-12-12-12z"/></svg>
-                </a>
-            </div>
-            <p class="text-sm text-gray-400 dark:text-gray-500">
-                &copy; <span id="current-year"></span> AmnaDev. All rights reserved. Built with passion and pure HTML/CSS/JS.
-            </p>
+<main id="top">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> Available for freelance work</span>
+        <h1>Hi, I'm Amina.<br>I keep WordPress sites <span class="grad">fast &amp; growing</span> — and build AI web apps.</h1>
+        <p class="lead">WordPress website manager &amp; virtual assistant, and a Python / Machine Learning developer. I manage a live business website end to end — blog publishing, on-page SEO and speed optimization — and I built AgriSmart AI, a bilingual plant-disease diagnosis app for farmers.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#projects">View my projects ↓</a>
+          <a class="btn btn-ghost" href="https://agrismart-ai-amna.streamlit.app/" target="_blank" rel="noopener">🌱 Try AgriSmart AI live</a>
         </div>
-    </footer>
-
-
-    <!-- Project Modal (Initially hidden) -->
-    <div id="project-modal" class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center p-4 z-50 transition-opacity duration-300 opacity-0 pointer-events-none">
-        <div id="modal-content-wrapper" class="bg-white dark:bg-gray-800 rounded-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto transform scale-95 transition duration-300 ease-out p-6 md:p-10 shadow-2xl">
-            <!-- Close Button -->
-            <div class="flex justify-end mb-4">
-                <button onclick="closeProjectModal()" class="text-gray-400 dark:text-gray-300 hover:text-gray-800 dark:hover:text-white transition duration-200 p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-700">
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-                </button>
-            </div>
-
-            <!-- Modal Content Area -->
-            <div id="modal-project-details">
-                <h3 class="text-3xl font-bold mb-4 text-blue-600 dark:text-blue-400" id="modal-title">Project Title</h3>
-                <img id="modal-image" src="" alt="Project Image" class="w-full h-auto rounded-lg mb-6 object-cover">
-                <p class="text-gray-700 dark:text-gray-300 mb-6 leading-relaxed" id="modal-description"></p>
-
-                <h4 class="text-xl font-semibold mb-3">Key Features</h4>
-                <ul id="modal-features" class="list-disc list-inside space-y-2 pl-4 text-gray-600 dark:text-gray-400">
-                    <!-- Features injected here -->
-                </ul>
-
-                <h4 class="text-xl font-semibold mt-6 mb-3">Technologies Used</h4>
-                <div id="modal-tech-stack" class="flex flex-wrap gap-2">
-                    <!-- Tech chips injected here -->
-                </div>
-
-                <div class="mt-8 flex space-x-4">
-                    <!-- Modal Primary Button (Teal) -->
-                    <a id="modal-live-link" href="#" target="_blank" class="interactive-btn bg-teal-600 text-white hover:bg-teal-700 focus:ring-teal-500 shadow-teal-500/50">
-                        Live Demo
-                    </a>
-                    <!-- Modal Secondary Button (Gray) -->
-                    <a id="modal-repo-link" href="#" target="_blank" class="interactive-btn bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 hover:bg-gray-300 dark:hover:bg-gray-600 focus:ring-gray-400">
-                        GitHub Repo
-                    </a>
-                </div>
-            </div>
+        <div class="stats">
+          <div class="stat"><b>7+</b><span>Live projects</span></div>
+          <div class="stat"><b>44</b><span>Disease classes in AgriSmart AI</span></div>
+          <div class="stat"><b>EN / اردو</b><span>Bilingual apps &amp; content</span></div>
         </div>
+      </div>
+      <div class="hero-card">
+        <img class="avatar" src="https://avatars.githubusercontent.com/u/176772792?v=4" alt="Amina Aziz">
+        <h2>Amina Aziz</h2>
+        <p>B.Sc. Software Engineering<br>University of Sahiwal</p>
+        <div class="chips">
+          <span class="chip">WordPress</span><span class="chip">Speed Optimization</span>
+          <span class="chip">Python</span><span class="chip">Streamlit</span>
+          <span class="chip">TensorFlow</span><span class="chip">SEO</span>
+        </div>
+      </div>
     </div>
+  </div>
 
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">Portfolio</div>
+        <h2>Featured projects — all live</h2>
+        <p>Every project below has a working live demo and its source code on GitHub. Click <b>Live Demo</b> to try it, or <b>GitHub</b> to see how it was built.</p>
+      </div>
 
-    <script>
-        // --- 1. Data Definitions for Projects & Skills ---
-        
-        const currentYear = new Date().getFullYear(); 
-        document.getElementById('current-year').textContent = currentYear;
-        
-        const projectsData = [
-            {
-                id: 1,
-                title: "Login Page",
-                description: "A complete, responsive e-commerce solution built for a small business. Features include user authentication, product catalog management, a secure Stripe integration for payments, and a fully functional admin dashboard for order tracking and inventory management. Focused on high-speed performance and mobile-first design.",
-                image: "login.png",
-                features: ["User Authentication (JWT)", "Stripe Payment Gateway", "Inventory Management", "Responsive UI"],
-                techStack: ["React", "Node.js", "Express", "MongoDB", "Tailwind CSS"],
-                liveLink: "login.html", // Placeholder
-                repoLink: "#"  // Placeholder
-            },
-            {
-                id: 2,
-                title: "Food Website",
-                description: " Food Restraunt - Official Website This is the official repository for the website of Food Restraunt. This site allows customers to view our menu, place online orders, and find essential information about our location.",
-                image: "ii.png",
-                features: ["WebSocket Integration", "Interactive D3.js Charts", "User Role Management", "Data Filtering"],
-                techStack: ["Vue.js", "D3.js", "Python (Flask)", "PostgreSQL"],
-                liveLink: "index.html",
-                repoLink: "#"
-            },
-            {
-                id: 3,
-                title: "Travel Agency Website",
-                description: "This is my travel website which includes about destination and contact Us",
-                image: "travel.png",
-                features: ["Custom CSS Animations", "High Accessibility Score", "Responsive Art Direction", "SVG Integration"],
-                techStack: ["HTML5", "CSS3", "Vanilla JS", "GSAP (Simulated)"],
-                liveLink: "food.html",
-                repoLink: "#"
-            }
-        ];
+      <div class="grid">
 
-        const skillsData = [
-            { name: "HTML5", level: 100, colors: ["#F7DF1E", "#3b82f6"] }, // Yellow to Blue
-            { name: "CSS3 ", level: 90, colors: ["#61DAFB", "#00A8CC"] }, // Light Blue to Darker Blue
-            { name: "Javascript", level: 50, colors: ["#E34F26", "#264de4"] }, // Orange to Blue
+        <article class="card featured reveal">
+          <div class="shot">
+            <img src="https://raw.githubusercontent.com/Amna-Aziz/Smart-Agriculture-App/main/docs/screenshots/home.png" alt="AgriSmart AI screenshot" loading="lazy">
+            <span class="badge live">● LIVE APP</span>
+          </div>
+          <div class="card-body">
+            <h3>🌱 AgriSmart AI — Smart Agriculture App</h3>
+            <p>AI decision support for farmers: upload a leaf photo and get a disease diagnosis with a treatment plan in English or Urdu, plus soil nutrient advisory, a fertilizer calculator, live weather and spray-window guidance, mandi prices and PDF/audio reports. Installable as a phone app (PWA).</p>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Streamlit</span><span class="tag">TensorFlow</span><span class="tag">ResNet50</span><span class="tag">Urdu / English</span><span class="tag">PWA</span></div>
+            <div class="card-links">
+              <a class="btn btn-primary btn-sm" href="https://agrismart-ai-amna.streamlit.app/" target="_blank" rel="noopener">▶ Live Demo</a>
+              <a class="btn btn-ghost btn-sm" href="https://amna-aziz.github.io/Smart-Agriculture-App/" target="_blank" rel="noopener">📱 Install App</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/Amna-Aziz/Smart-Agriculture-App" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
 
-        ];
+        <article class="card reveal">
+          <div class="shot">
+            <img src="https://image.thum.io/get/width/1200/crop/675/noanimate/https://amna-aziz.github.io/Bno-Qabil-Project/" alt="Bano Qabil Sahiwal website screenshot" loading="lazy" onerror="this.onerror=null;this.src='https://raw.githubusercontent.com/Amna-Aziz/Bno-Qabil-Project/main/ceremony.jpg'">
+            <span class="badge live">● LIVE</span>
+          </div>
+          <div class="card-body">
+            <h3>🎓 Bano Qabil Sahiwal</h3>
+            <p>A complete multi-page website for the Bano Qabil IT scholarship program — admissions form, merit list, attendance, time table, internship leads and course pages, built during the program.</p>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Multi-page</span></div>
+            <div class="card-links">
+              <a class="btn btn-primary btn-sm" href="https://amna-aziz.github.io/Bno-Qabil-Project/" target="_blank" rel="noopener">▶ Live Demo</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/Amna-Aziz/Bno-Qabil-Project" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
 
+        <article class="card reveal">
+          <div class="shot">
+            <img src="https://image.thum.io/get/width/1200/crop/675/noanimate/https://raw.githack.com/Amna-Aziz/Food-Restraunt-Website/main/index.html" alt="Food Restaurant website screenshot" loading="lazy" onerror="this.onerror=null;this.src='food-logo.png'">
+            <span class="badge live">● LIVE</span>
+          </div>
+          <div class="card-body">
+            <h3>🍽️ Food Restaurant Website</h3>
+            <p>“Taste the city's finest and freshest cuisine.” A restaurant landing page with menu and online-ordering UI — order your favourite meal with a single click and enjoy it at home.</p>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Responsive</span></div>
+            <div class="card-links">
+              <a class="btn btn-primary btn-sm" href="https://raw.githack.com/Amna-Aziz/Food-Restraunt-Website/main/index.html" target="_blank" rel="noopener">▶ Live Demo</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/Amna-Aziz/Food-Restraunt-Website" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
 
-        // --- 2. Skills Bar Renderer (Multi-color, Animated) ---
-        function renderSkills() {
-            const skillList = document.getElementById('skill-list');
-            skillList.innerHTML = ''; // Clear existing content
+        <article class="card reveal">
+          <div class="shot">
+            <img src="https://image.thum.io/get/width/1200/crop/675/noanimate/https://amna-aziz.github.io/My-Portfolio/travel.html" alt="SkyDream Travels website screenshot" loading="lazy" onerror="this.onerror=null;this.src='travel.png'">
+            <span class="badge live">● LIVE</span>
+          </div>
+          <div class="card-body">
+            <h3>✈️ SkyDream Travels</h3>
+            <p>A travel agency website for Pakistan with modern UX/UI, scroll animations and destination showcases — designed to make booking a trip feel effortless.</p>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Animations</span></div>
+            <div class="card-links">
+              <a class="btn btn-primary btn-sm" href="travel.html" target="_blank" rel="noopener">▶ Live Demo</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/Amna-Aziz/My-Portfolio/blob/main/travel.html" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
 
-            skillsData.forEach((skill, index) => {
-                const skillLevel = Math.max(0, Math.min(100, skill.level));
-                const delay = index * 0.15; // Set a staggered delay for animation
+        <article class="card reveal">
+          <div class="shot">
+            <img src="https://image.thum.io/get/width/1200/crop/675/noanimate/https://amna-aziz.github.io/My-Portfolio/food.html" alt="Delicious Fast Food website screenshot" loading="lazy" onerror="this.onerror=null;this.src='g.png'">
+            <span class="badge live">● LIVE</span>
+          </div>
+          <div class="card-body">
+            <h3>🍔 Delicious Fast Food</h3>
+            <p>An interactive fast-food website with a bold hero, menu sections and order call-to-actions — fresh, flavourful and made with love.</p>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">Font Awesome</span></div>
+            <div class="card-links">
+              <a class="btn btn-primary btn-sm" href="food.html" target="_blank" rel="noopener">▶ Live Demo</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/Amna-Aziz/My-Portfolio/blob/main/food.html" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
 
-                const skillItem = document.createElement('div');
-                skillItem.className = 'p-4 bg-white dark:bg-gray-700 rounded-xl shadow-md';
-                
-                // Set CSS variables for this specific skill bar
-                skillItem.style.setProperty('--skill-level', `${skillLevel}%`);
-                skillItem.style.setProperty('--bar-color-1', skill.colors[0]);
-                skillItem.style.setProperty('--bar-color-2', skill.colors[1]);
-                skillItem.style.setProperty('--animation-delay', `${delay}s`);
+        <article class="card reveal">
+          <div class="shot">
+            <img src="https://image.thum.io/get/width/1200/crop/675/noanimate/https://amna-aziz.github.io/My-Portfolio/login.html" alt="Animated login page screenshot" loading="lazy" onerror="this.onerror=null;this.src='login.png'">
+            <span class="badge live">● LIVE</span>
+          </div>
+          <div class="card-body">
+            <h3>🔐 Animated Auth Page</h3>
+            <p>A polished animated login / sign-up page with floating labels, smooth transitions and form validation — a UI component ready to drop into any web app.</p>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS Animations</span><span class="tag">JavaScript</span></div>
+            <div class="card-links">
+              <a class="btn btn-primary btn-sm" href="login.html" target="_blank" rel="noopener">▶ Live Demo</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/Amna-Aziz/My-Portfolio/blob/main/login.html" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
 
+        <article class="card reveal">
+          <div class="shot">
+            <img src="https://image.thum.io/get/width/1200/crop/675/noanimate/https://raw.githack.com/Amna-Aziz/Food-Website/main/index.html" alt="Food Website screenshot" loading="lazy" onerror="this.onerror=null;this.src='ii.png'">
+            <span class="badge live">● LIVE</span>
+          </div>
+          <div class="card-body">
+            <h3>🥗 Food Website</h3>
+            <p>“Fresh, flavourful and made with love — your favourite meals at your fingertips.” One of my early front-end builds, kept here to show the journey.</p>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span></div>
+            <div class="card-links">
+              <a class="btn btn-primary btn-sm" href="https://raw.githack.com/Amna-Aziz/Food-Website/main/index.html" target="_blank" rel="noopener">▶ Live Demo</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/Amna-Aziz/Food-Website" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
 
-                skillItem.innerHTML = `
-                    <div class="flex justify-between mb-2">
-                        <span class="font-medium">${skill.name}</span>
-                        <span class="font-bold text-sm text-gray-700 dark:text-gray-300">${skillLevel}%</span>
-                    </div>
-                    <div class="skill-bar-container">
-                        <div class="skill-bar"></div>
-                    </div>
-                `;
-                skillList.appendChild(skillItem);
-            });
-        }
+        <article class="card reveal">
+          <div class="shot">
+            <img src="https://image.thum.io/get/width/1200/crop/675/noanimate/https://amna-aziz.github.io/My-Portfolio/" alt="This portfolio website screenshot" loading="lazy" onerror="this.onerror=null;this.src='https://avatars.githubusercontent.com/u/176772792?v=4'">
+            <span class="badge live">● YOU ARE HERE</span>
+          </div>
+          <div class="card-body">
+            <h3>🎨 This Portfolio</h3>
+            <p>The site you're looking at — hand-built with pure HTML, CSS and JavaScript, dark mode, scroll animations and live screenshots of every project. No frameworks, just fast and clean.</p>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">GitHub Pages</span></div>
+            <div class="card-links">
+              <a class="btn btn-primary btn-sm" href="https://amna-aziz.github.io/My-Portfolio/" target="_blank" rel="noopener">▶ Live Demo</a>
+              <a class="btn btn-ghost btn-sm" href="https://github.com/Amna-Aziz/My-Portfolio" target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
 
+      </div>
+    </div>
+  </section>
 
-        // --- 3. Dark Mode Toggle Logic ---
+  <section id="services" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">What I do</div>
+        <h2>Services clients hire me for</h2>
+        <p>The same work I do every day managing a live business website — available for your site on Fiverr.</p>
+      </div>
+      <div class="services">
+        <div class="service reveal"><div class="ic">⚡</div><h3>WordPress Speed Optimization</h3><p>GTmetrix &amp; Google PageSpeed scores improved with caching, image optimization and clean-up — faster pages, happier visitors.</p></div>
+        <div class="service reveal"><div class="ic">🛡️</div><h3>Maintenance &amp; Backups</h3><p>Monthly updates, backups and security checks so your site stays safe, current and online — without you thinking about it.</p></div>
+        <div class="service reveal"><div class="ic">✍️</div><h3>Blog Upload &amp; Formatting</h3><p>Posts published beautifully: formatting, headings, internal links, image optimization and basic on-page SEO on every article.</p></div>
+        <div class="service reveal"><div class="ic">🤖</div><h3>Python / ML Web Apps</h3><p>Practical AI tools with Python, Streamlit and TensorFlow — like AgriSmart AI's leaf-disease diagnosis for farmers.</p></div>
+      </div>
+    </div>
+  </section>
 
-        const toggle = document.getElementById("dark-mode-toggle");
-    const sunIcon = document.getElementById("sun-icon");
-    const moonIcon = document.getElementById("moon-icon");
-    const html = document.documentElement;
+  <section id="about" style="padding-top:0">
+    <div class="wrap about-grid">
+      <div class="reveal">
+        <div class="sec-head" style="margin-bottom:20px">
+          <div class="kicker">About me</div>
+          <h2>Developer by training, website manager by practice</h2>
+        </div>
+        <p>I'm Amina Aziz, a B.Sc. Software Engineering graduate from the University of Sahiwal. I manage a live business website — publishing and formatting blogs, doing on-page SEO and keeping it fast — and I offer the same services to clients on Fiverr.</p>
+        <p>On the development side I build with HTML, CSS and JavaScript, and with Python for machine-learning apps. My favourite build so far is AgriSmart AI: a bilingual (English/Urdu) app that helps farmers diagnose crop diseases from a single leaf photo.</p>
+        <p>I care about work that real people actually use — fast pages, clear content, and tools that solve a genuine problem.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-sm" href="https://github.com/Amna-Aziz" target="_blank" rel="noopener">GitHub profile ↗</a>
+          <a class="btn btn-ghost btn-sm" href="https://www.linkedin.com/in/amna-aziz-25297b376" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+      </div>
+      <div id="skills" class="reveal">
+        <div class="skill"><div class="skill-head"><span>WordPress Management</span><span>92%</span></div><div class="bar"><i data-w="92"></i></div></div>
+        <div class="skill"><div class="skill-head"><span>HTML / CSS</span><span>90%</span></div><div class="bar"><i data-w="90"></i></div></div>
+        <div class="skill"><div class="skill-head"><span>Blog Formatting &amp; On-Page SEO</span><span>88%</span></div><div class="bar"><i data-w="88"></i></div></div>
+        <div class="skill"><div class="skill-head"><span>Python / Streamlit</span><span>85%</span></div><div class="bar"><i data-w="85"></i></div></div>
+        <div class="skill"><div class="skill-head"><span>JavaScript</span><span>80%</span></div><div class="bar"><i data-w="80"></i></div></div>
+        <div class="skill"><div class="skill-head"><span>Machine Learning (TensorFlow)</span><span>78%</span></div><div class="bar"><i data-w="78"></i></div></div>
+        <div class="chips" style="justify-content:flex-start;margin-top:22px">
+          <span class="chip">React</span><span class="chip">Node.js</span><span class="chip">Git &amp; GitHub</span>
+          <span class="chip">GTmetrix</span><span class="chip">PageSpeed</span><span class="chip">ResNet50</span>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    // Check Saved Mode
-    if (localStorage.getItem("theme") === "dark") {
-        html.classList.add("dark");
-        sunIcon.classList.add("hidden");
-        moonIcon.classList.remove("hidden");
+  <section id="contact" style="padding-top:0">
+    <div class="wrap">
+      <div class="contact-card reveal">
+        <h2>Let's build something great together</h2>
+        <p>Need a faster WordPress site, blogs published and formatted properly, monthly maintenance handled — or a Python/ML web app? Message me and let's talk about your project.</p>
+        <div class="hero-cta" style="justify-content:center;margin-top:0">
+          <a class="btn btn-ghost" href="https://www.fiverr.com/ayeshaaziz667" target="_blank" rel="noopener">🛒 Hire me on Fiverr</a>
+          <a class="btn btn-outline" href="https://www.linkedin.com/in/amna-aziz-25297b376" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-outline" href="https://github.com/Amna-Aziz" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-in">
+    <span>© <span id="year"></span> Amina Aziz. Built with passion and pure HTML/CSS/JS.</span>
+    <span><a href="https://github.com/Amna-Aziz" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.fiverr.com/ayeshaaziz667" target="_blank" rel="noopener">Fiverr</a> · <a href="https://www.linkedin.com/in/amna-aziz-25297b376" target="_blank" rel="noopener">LinkedIn</a></span>
+  </div>
+</footer>
+
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+var btn = document.getElementById('themeBtn');
+if (localStorage.getItem('theme') === 'dark') { document.body.classList.add('dark'); btn.textContent = '☀️'; }
+btn.addEventListener('click', function () {
+  var dark = document.body.classList.toggle('dark');
+  btn.textContent = dark ? '☀️' : '🌙';
+  localStorage.setItem('theme', dark ? 'dark' : 'light');
+});
+var io = new IntersectionObserver(function (entries) {
+  entries.forEach(function (e) {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      e.target.querySelectorAll('.bar i').forEach(function (b) { b.style.width = b.dataset.w + '%'; });
+      io.unobserve(e.target);
     }
-
-    toggle.addEventListener("click", () => {
-        html.classList.toggle("dark");
-
-        // Icon toggle
-        sunIcon.classList.toggle("hidden");
-        moonIcon.classList.toggle("hidden");
-
-        // Save theme
-        if (html.classList.contains("dark")) {
-            localStorage.setItem("theme", "dark");
-        } else {
-            localStorage.setItem("theme", "light");
-        }
-    });
-        // --- 4. Project Modal Logic ---
-
-        const modal = document.getElementById('project-modal');
-        const modalContentWrapper = document.getElementById('modal-content-wrapper');
-
-        function openProjectModal(projectId) { 
-            const project = projectsData.find(p => p.id === projectId);
-            
-            if (!project) {
-                console.error("Project not found for ID:", projectId);
-                return;
-            }
-
-            // Populate Modal Content
-            document.getElementById('modal-title').textContent = project.title;
-            document.getElementById('modal-image').src = project.image;
-            document.getElementById('modal-description').textContent = project.description;
-            document.getElementById('modal-live-link').href = project.liveLink;
-            document.getElementById('modal-repo-link').href = project.repoLink;
-
-            // Populate Features
-            const featuresList = document.getElementById('modal-features');
-            featuresList.innerHTML = project.features.map(f => `<li>${f}</li>`).join('');
-
-            // Populate Tech Stack Chips
-            const techStackDiv = document.getElementById('modal-tech-stack');
-            techStackDiv.innerHTML = project.techStack.map(tech => 
-                `<span class="px-3 py-1 bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200 text-sm font-medium rounded-full">${tech}</span>`
-            ).join('');
-
-
-            // Show Modal with smooth transitions (opacity and scale)
-            modal.classList.remove('opacity-0', 'pointer-events-none');
-            modal.classList.add('opacity-100', 'pointer-events-auto');
-            modalContentWrapper.classList.remove('scale-95');
-            modalContentWrapper.classList.add('scale-100');
-        }
-
-        function closeProjectModal() {
-            // Hide Modal with smooth transitions
-            modal.classList.remove('opacity-100', 'pointer-events-auto');
-            modal.classList.add('opacity-0', 'pointer-events-none');
-            modalContentWrapper.classList.remove('scale-100');
-            modalContentWrapper.classList.add('scale-95');
-        }
-
-        // Close modal when clicking outside (on the overlay)
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) {
-                closeProjectModal();
-            }
-        });
-
-
-        // --- 5. Contact Form Validation and Handling ---
-
-        const form = document.getElementById('contact-form');
-        const successMessage = document.getElementById('form-success');
-
-        function validateEmail(email) { // Simple email validation
-            const re = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
-            return re.test(String(email).toLowerCase());
-        }
-
-        form.addEventListener('submit', function(e) {
-            e.preventDefault();
-
-            let isValid = true;
-            successMessage.classList.add('hidden'); // Hide previous success message
-
-            // 1. Name validation
-            const nameInput = document.getElementById('name');
-            const nameError = document.getElementById('name-error');
-            const userName = nameInput.value.trim(); 
-            if (userName.length < 2) {
-                nameError.classList.remove('hidden');
-                isValid = false;
-            } else {
-                nameError.classList.add('hidden');
-            }
-
-            // 2. Email validation
-            const emailInput = document.getElementById('email');
-            const emailError = document.getElementById('email-error');
-            const userEmail = emailInput.value.trim(); 
-            if (!validateEmail(userEmail)) {
-                emailError.classList.remove('hidden');
-                isValid = false;
-            } else {
-                emailError.classList.add('hidden');
-            }
-            
-            // 3. Message validation
-            const messageInput = document.getElementById('message');
-            const messageError = document.getElementById('message-error');
-            const userMessage = messageInput.value.trim(); 
-            if (userMessage.length < 10) {
-                messageError.classList.remove('hidden');
-                isValid = false;
-            } else {
-                messageError.classList.add('hidden');
-            }
-
-
-            if (isValid) {
-                // Simulate form submission
-                console.log("--- Form Submission Data (Console Log) ---");
-                console.log("Name:", userName);
-                console.log("Email:", userEmail);
-                console.log("-----------------------------------------");
-
-                // Show success message and reset form
-                successMessage.classList.remove('hidden');
-                form.reset();
-
-                // Hide success message after 5 seconds
-                setTimeout(() => {
-                    successMessage.classList.add('hidden');
-                }, 5000);
-            }
-        });
-
-
-        // --- 6. Mobile Menu Logic ---
-
-        const menuButton = document.getElementById('menu-button');
-        const closeMenuButton = document.getElementById('close-menu-button');
-        const mobileMenu = document.getElementById('mobile-menu');
-
-        menuButton.addEventListener('click', () => {
-            mobileMenu.classList.add('open');
-            document.body.style.overflow = 'hidden'; // Prevent scrolling background
-        });
-
-        closeMenuButton.addEventListener('click', () => {
-            mobileMenu.classList.remove('open');
-            document.body.style.overflow = ''; // Restore scrolling
-        });
-
-
-        // --- 7. Initialize on Load ---
-
-        window.onload = function() {
-            // Render skills bars to trigger the CSS animations
-            renderSkills(); 
-        }
-
-    </script>
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+</script>
 </body>
 </html>
-
-

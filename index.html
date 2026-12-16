@@ -174,6 +174,41 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 .form-msg.ok{display:block;color:#15803d}
 .form-msg.err{display:block;color:#dc2626}
 @media(max-width:640px){.form-grid{grid-template-columns:1fr}.form-card{padding:26px 20px}}
+
+/* professional sections */
+.case-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:34px;box-shadow:var(--shadow)}
+.case-grid img{border-radius:18px;border:1px solid var(--line)}
+.case-grid h3{font-family:'Sora',sans-serif;font-size:1.5rem;margin-bottom:10px}
+.case-grid p{color:var(--muted);margin-bottom:14px}
+.case-points{list-style:none;display:grid;gap:10px;margin:16px 0 22px}
+.case-points li{padding-left:30px;position:relative;color:var(--muted)}
+.case-points li::before{content:"✓";position:absolute;left:0;top:0;width:21px;height:21px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;font-size:.75rem;font-weight:800;display:grid;place-items:center}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px;position:relative;transition:.3s}
+.step:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.step .num{font-family:'Sora',sans-serif;font-size:2.2rem;font-weight:800;background:linear-gradient(120deg,var(--brand),var(--brand2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.step h3{font-family:'Sora',sans-serif;margin:8px 0}
+.step p{color:var(--muted);font-size:.93rem}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;align-items:stretch}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:30px;display:flex;flex-direction:column;gap:14px;transition:.3s}
+.plan:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.plan.popular{border:2px solid var(--brand);position:relative}
+.plan .pop{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(120deg,var(--brand),var(--brand2));color:#fff;font-size:.75rem;font-weight:800;padding:6px 16px;border-radius:999px;letter-spacing:.05em}
+.plan h3{font-family:'Sora',sans-serif;font-size:1.25rem}
+.plan .for{color:var(--muted);font-size:.92rem}
+.plan ul{list-style:none;display:grid;gap:10px;flex:1}
+.plan li{padding-left:28px;position:relative;color:var(--muted);font-size:.95rem}
+.plan li::before{content:"✓";position:absolute;left:0;color:var(--brand2);font-weight:900}
+.faq{display:grid;gap:14px;max-width:820px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 24px}
+.faq summary{font-weight:800;cursor:pointer;font-family:'Sora',sans-serif;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";float:right;color:var(--brand);font-size:1.3rem;line-height:1}
+.faq details[open ] summary::after{content:"–"}
+.faq details p{color:var(--muted);margin-top:12px}
+.gh-chart{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px;overflow-x:auto}
+.gh-chart img{min-width:640px;width:100%}
+@media(max-width:900px){.case-grid{grid-template-columns:1fr;padding:24px}}
 </style>
 </head>
 <body>
@@ -416,6 +451,101 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
           <span class="chip">React</span><span class="chip">Node.js</span><span class="chip">Git &amp; GitHub</span>
           <span class="chip">GTmetrix</span><span class="chip">PageSpeed</span><span class="chip">ResNet50</span>
         </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="case-study" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">Case study</div>
+        <h2>AgriSmart AI — from problem to live product</h2>
+      </div>
+      <div class="case-grid reveal">
+        <div>
+          <h3>🌱 Helping farmers diagnose crop disease from one photo</h3>
+          <p><b>The problem:</b> farmers often notice leaf disease late, and expert advice is hard to reach — especially in Urdu.</p>
+          <p><b>The solution:</b> a bilingual web app where a farmer uploads a leaf photo and instantly gets a diagnosis, a treatment plan, soil and fertilizer guidance, live weather with spray timing, and local mandi prices.</p>
+          <ul class="case-points">
+            <li>44 disease classes across apple, corn, grape, potato, tomato, wheat, rice and cotton</li>
+            <li>Full English / Urdu interface with audio and PDF reports</li>
+            <li>Installable on a phone like a real app (PWA)</li>
+            <li>Live and public — anyone can try it right now</li>
+          </ul>
+          <div class="card-links">
+            <a class="btn btn-primary btn-sm" href="https://agrismart-ai-amna.streamlit.app/" target="_blank" rel="noopener">▶ Try it live</a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/Amna-Aziz/Smart-Agriculture-App" target="_blank" rel="noopener">See the code ↗</a>
+          </div>
+        </div>
+        <img src="https://raw.githubusercontent.com/Amna-Aziz/Smart-Agriculture-App/main/docs/screenshots/result.png" alt="AgriSmart AI diagnosis result screenshot" loading="lazy">
+      </div>
+      <div class="gh-chart reveal" style="margin-top:26px">
+        <h3 style="font-family:'Sora',sans-serif;margin-bottom:14px">💻 GitHub activity</h3>
+        <img src="https://ghchart.rshah.org/2563eb/Amna-Aziz" alt="Amina Aziz GitHub contribution chart" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section id="process" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">How I work</div>
+        <h2>A clear process, no surprises</h2>
+        <p>Whether it's a WordPress site or a web app, here's exactly how we'll work together.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><div class="num">01</div><h3>Understand</h3><p>You tell me your goal and share your website or idea. I review it and reply with honest suggestions — what will help, and what you don't need.</p></div>
+        <div class="step reveal"><div class="num">02</div><h3>Plan</h3><p>We agree the exact scope, timeline and price before any work starts. No hidden extras, no vague promises.</p></div>
+        <div class="step reveal"><div class="num">03</div><h3>Build &amp; update</h3><p>I do the work and keep you updated with progress and screenshots, so you always know where things stand.</p></div>
+        <div class="step reveal"><div class="num">04</div><h3>Deliver &amp; support</h3><p>You review the finished work, I fix anything that needs adjusting, and I explain how to use or maintain it afterwards.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="packages" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">Packages</div>
+        <h2>Simple ways to work with me</h2>
+        <p>Every website is different, so each package is quoted for your site — message me for an exact price.</p>
+      </div>
+      <div class="plans">
+        <div class="plan reveal">
+          <h3>⚡ Speed Boost</h3>
+          <p class="for">For a slow WordPress site that needs to feel fast again.</p>
+          <ul><li>GTmetrix &amp; PageSpeed audit</li><li>Image optimization</li><li>Caching &amp; clean-up</li><li>Before / after report</li></ul>
+          <a class="btn btn-ghost btn-sm" href="#contactFormCard">Ask for a quote</a>
+        </div>
+        <div class="plan popular reveal">
+          <span class="pop">MOST POPULAR</span>
+          <h3>🌐 Website Care</h3>
+          <p class="for">Monthly care so your site stays fast, safe and up to date.</p>
+          <ul><li>Updates &amp; backups</li><li>Security checks</li><li>Speed monitoring</li><li>Small content changes</li><li>Monthly summary</li></ul>
+          <a class="btn btn-primary btn-sm" href="#contactFormCard">Ask for a quote</a>
+        </div>
+        <div class="plan reveal">
+          <h3>✍️ Content &amp; SEO</h3>
+          <p class="for">Blogs published properly, ready to rank.</p>
+          <ul><li>Blog upload &amp; formatting</li><li>Headings &amp; internal links</li><li>Image optimization</li><li>Basic on-page SEO</li></ul>
+          <a class="btn btn-ghost btn-sm" href="#contactFormCard">Ask for a quote</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <div class="kicker">FAQ</div>
+        <h2>Questions clients ask me</h2>
+      </div>
+      <div class="faq">
+        <details class="reveal"><summary>What do you need from me to start?</summary><p>Just your website link and a short note about your goal. If we agree to work together, I'll tell you exactly what access I need — and I'll always suggest the safest way to share it.</p></details>
+        <details class="reveal"><summary>How fast will you reply?</summary><p>I usually reply within a day. During a project I share progress updates with screenshots, so you're never left wondering.</p></details>
+        <details class="reveal"><summary>Can you work on my existing website?</summary><p>Yes. Most of my work is improving existing WordPress sites — speed, maintenance, blog publishing and on-page SEO — without breaking what's already working.</p></details>
+        <details class="reveal"><summary>Do you also build custom web apps?</summary><p>Yes — I build Python / Streamlit apps with machine-learning features, like AgriSmart AI. Tell me your idea and I'll honestly tell you if I can build it.</p></details>
+        <details class="reveal"><summary>What if something needs fixing after delivery?</summary><p>Message me. If it's part of the agreed work, I'll fix it. I explain everything I changed so you stay in control of your site.</p></details>
       </div>
     </div>
   </section>

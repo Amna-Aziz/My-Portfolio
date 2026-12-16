@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://amna-aziz.github.io/My-Portfolio/sitemap.xml

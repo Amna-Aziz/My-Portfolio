@@ -1,6 +1,6 @@
 # 🎨 Amina Aziz — Portfolio
 
-**Live site:** https://amna-aziz.github.io/My-Portfolio/
+**Live site:** https://amna-aziz.github.io/My-Portfolio/ · **CV:** https://amna-aziz.github.io/My-Portfolio/cv.html
 
 Personal portfolio of **Amina Aziz** — WordPress website manager & virtual assistant, and Python / ML developer (B.Sc. Software Engineering, University of Sahiwal). Hand-built with pure HTML, CSS and JavaScript: dark mode, scroll animations, and a live screenshot + live demo link for every project.
 

@@ -152,6 +152,22 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
   html{scroll-behavior:auto}
   .reveal{opacity:1;transform:none}
 }
+
+/* contact form */
+.form-card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:38px;box-shadow:var(--shadow);margin-top:30px}
+.form-card h3{font-family:'Sora',sans-serif;font-size:1.45rem;margin-bottom:8px}
+.form-card>p{color:var(--muted);margin-bottom:24px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{font-weight:700;font-size:.9rem}
+.field input,.field textarea{font-family:inherit;font-size:1rem;padding:13px 15px;border:1px solid var(--line);border-radius:13px;background:var(--bg);color:var(--text);transition:.25s;width:100%}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 18%,transparent)}
+.field textarea{min-height:140px;resize:vertical}
+.form-msg{margin-top:16px;font-weight:700;display:none}
+.form-msg.ok{display:block;color:#15803d}
+.form-msg.err{display:block;color:#dc2626}
+@media(max-width:640px){.form-grid{grid-template-columns:1fr}.form-card{padding:26px 20px}}
 </style>
 </head>
 <body>
@@ -186,6 +202,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
         <div class="hero-cta">
           <a class="btn btn-primary" href="#projects">View my projects ↓</a>
           <a class="btn btn-ghost" href="https://agrismart-ai-amna.streamlit.app/" target="_blank" rel="noopener">🌱 Try AgriSmart AI live</a>
+          <a class="btn btn-ghost" href="cv.html" target="_blank" rel="noopener">⬇ Download CV</a>
         </div>
         <div class="stats">
           <div class="stat"><b data-count="6" data-suffix="+">0+</b><span>Live projects</span></div>
@@ -402,6 +419,22 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
           <a class="btn btn-outline" href="https://github.com/Amna-Aziz" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
+
+      <div class="form-card reveal" id="contactFormCard">
+        <h3>✉️ Send me a message</h3>
+        <p>Tell me about your website or project — I usually reply within a day. Prefer Fiverr? <a href="https://www.fiverr.com/ayeshaaziz667" target="_blank" rel="noopener" style="color:var(--brand);font-weight:700">Message me there</a>.</p>
+        <form id="contactForm" novalidate>
+          <div class="form-grid">
+            <div class="field"><label for="cfName">Your name *</label><input id="cfName" name="name" type="text" required placeholder="e.g. Ali Khan" autocomplete="name"></div>
+            <div class="field"><label for="cfEmail">Your email *</label><input id="cfEmail" name="email" type="email" required placeholder="you@example.com" autocomplete="email"></div>
+            <div class="field full"><label for="cfSubject">Subject</label><input id="cfSubject" name="subject" type="text" placeholder="e.g. WordPress speed optimization for my site"></div>
+            <div class="field full"><label for="cfMessage">Message *</label><textarea id="cfMessage" name="message" required placeholder="Assalam o Alaikum Amina, I need help with..."></textarea></div>
+          </div>
+          <input type="text" name="_honey" id="cfHoney" style="display:none" tabindex="-1" autocomplete="off">
+          <button type="submit" class="btn btn-primary" id="cfSubmit" style="margin-top:22px;border:none;cursor:pointer;font-family:inherit">Send message →</button>
+          <div class="form-msg" id="cfMsg" role="status"></div>
+        </form>
+      </div>
     </div>
   </section>
 </main>
@@ -546,6 +579,40 @@ window.addEventListener('scroll', function () {
   backTop.classList.toggle('show', h.scrollTop > 600);
 }, { passive: true });
 backTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' }); });
+
+/* contact form -> email via FormSubmit (no backend needed on GitHub Pages) */
+var cf = document.getElementById('contactForm');
+if (cf) {
+  cf.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var msg = document.getElementById('cfMsg');
+    var submitBtn = document.getElementById('cfSubmit');
+    var name = document.getElementById('cfName').value.trim();
+    var email = document.getElementById('cfEmail').value.trim();
+    var subject = document.getElementById('cfSubject').value.trim() || 'New message from your portfolio';
+    var message = document.getElementById('cfMessage').value.trim();
+    function show(text, ok) { msg.textContent = text; msg.className = 'form-msg ' + (ok ? 'ok' : 'err'); }
+    if (!name || !message || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+      show('Please fill your name, a valid email and your message.', false); return;
+    }
+    if (document.getElementById('cfHoney').value) return;
+    submitBtn.disabled = true; submitBtn.textContent = 'Sending…';
+    fetch('https://formsubmit.co/ajax/amnaaziz1888@gmail.com', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({ name: name, email: email, _subject: subject, message: message, _template: 'table' })
+    }).then(function (r) { return r.json(); }).then(function (data) {
+      if (data && (data.success === 'true' || data.success === true)) {
+        show('✅ Shukriya ' + name + '! Your message has been sent. I will reply soon.', true);
+        cf.reset();
+      } else { throw new Error('send failed'); }
+    }).catch(function () {
+      show('Message could not be sent from here — please email me at amnaaziz1888@gmail.com or message me on Fiverr.', false);
+    }).finally(function () {
+      submitBtn.disabled = false; submitBtn.textContent = 'Send message →';
+    });
+  });
+}
 </script>
 </body>
 </html>

@@ -24,6 +24,5 @@ Personal portfolio of **Amina Aziz** — WordPress website manager & virtual ass
 
 ## 📫 Let's work together
 
-- 🛒 Fiverr: https://www.fiverr.com/ayeshaaziz667
 - 💻 GitHub: https://github.com/Amna-Aziz
 - 🔗 LinkedIn: https://www.linkedin.com/in/amna-aziz-25297b376

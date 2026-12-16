@@ -10,11 +10,11 @@ Personal portfolio of **Amina Aziz** — WordPress website manager & virtual ass
 | --- | --- | --- |
 | 🌱 AgriSmart AI — Smart Agriculture App | [Streamlit app](https://agrismart-ai-amna.streamlit.app/) · [Install page](https://amna-aziz.github.io/Smart-Agriculture-App/) | [GitHub](https://github.com/Amna-Aziz/Smart-Agriculture-App) |
 | 🎓 Bano Qabil Sahiwal | [Live](https://amna-aziz.github.io/Bno-Qabil-Project/) | [GitHub](https://github.com/Amna-Aziz/Bno-Qabil-Project) |
-| 🍽️ Food Restaurant Website | [Live](https://raw.githack.com/Amna-Aziz/Food-Restraunt-Website/main/index.html) | [GitHub](https://github.com/Amna-Aziz/Food-Restraunt-Website) |
+| 🍽️ Food Restaurant Website | [Live](https://amna-aziz.github.io/Food-Restraunt-Website/) | [GitHub](https://github.com/Amna-Aziz/Food-Restraunt-Website) |
 | ✈️ SkyDream Travels | [Live](https://amna-aziz.github.io/My-Portfolio/travel.html) | [GitHub](https://github.com/Amna-Aziz/My-Portfolio/blob/main/travel.html) |
 | 🍔 Delicious Fast Food | [Live](https://amna-aziz.github.io/My-Portfolio/food.html) | [GitHub](https://github.com/Amna-Aziz/My-Portfolio/blob/main/food.html) |
 | 🔐 Animated Auth Page | [Live](https://amna-aziz.github.io/My-Portfolio/login.html) | [GitHub](https://github.com/Amna-Aziz/My-Portfolio/blob/main/login.html) |
-| 🥗 Food Website | [Live](https://raw.githack.com/Amna-Aziz/Food-Website/main/index.html) | [GitHub](https://github.com/Amna-Aziz/Food-Website) |
+| 🥗 Food Website | [Live](https://amna-aziz.github.io/Food-Website/) | [GitHub](https://github.com/Amna-Aziz/Food-Website) |
 | 🎨 This Portfolio | [Live](https://amna-aziz.github.io/My-Portfolio/) | [GitHub](https://github.com/Amna-Aziz/My-Portfolio) |
 
 ## 🧰 Services
